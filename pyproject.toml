@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hand_controlled_pc"
+version = "0.1.0"
+description = "Hand tracking mouse prototype for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+vision = [
+    "opencv-python>=4.10",
+    "mediapipe>=0.10",
+]
+
+[project.scripts]
+hand-controlled-pc = "hand_controlled_pc.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
